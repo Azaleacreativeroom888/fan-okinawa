@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>このサイトについて ― うちなー手帖</title>
+<meta name="description" content="うちなー手帖の紹介、関連リンク、お問い合わせフォームのページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-bg:#FFF8EA;
+    --color-bg-green:#EAF7D6;
+    --color-bg-orange:#FFE9CE;
+    --color-ink:#3A2A17;
+    --color-orange:#FF7A29;
+    --color-orange-deep:#E85F12;
+    --color-green-deep:#3FA34D;
+    --color-green-light:#C6E13B;
+    --color-red:#FF4B4B;
+
+    --font-display:'Mochiy Pop One', sans-serif;
+    --font-body:'Zen Maru Gothic', sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--color-bg);
+    color:var(--color-ink);
+    font-family:var(--font-body);
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  svg{ display:block; max-width:100%; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--color-bg);
+    border-bottom:3px solid var(--color-ink);
+  }
+  .site-header .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:16px;
+    padding-bottom:16px;
+    gap:20px;
+  }
+  .site-title{
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    color:var(--color-ink);
+    background:var(--color-green-light);
+    padding:8px 18px;
+    border-radius:999px;
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  .site-nav ul{ list-style:none; display:flex; gap:10px; margin:0; padding:0; flex-wrap:wrap; }
+  .site-nav a{
+    font-size:0.9rem;
+    font-weight:700;
+    color:var(--color-ink);
+    padding:8px 16px;
+    border-radius:999px;
+    border:2px solid transparent;
+    transition:background .15s ease, color .15s ease, transform .15s ease;
+    display:inline-block;
+  }
+  .site-nav a:hover{ background:var(--color-orange); color:#fff; transform:translateY(-2px); }
+  .site-nav a[aria-current="page"]{ border-color:var(--color-ink); background:var(--color-bg-orange); }
+
+  /* ---------- palm strip ---------- */
+  .palm-strip{ width:100%; height:70px; display:block; }
+  .frond-a{ fill:var(--color-green-deep); }
+  .frond-b{ fill:var(--color-green-light); }
+  .palm-trunk{ fill:var(--color-ink); }
+
+  /* ---------- page intro ---------- */
+  .page-intro{ background:var(--color-bg-green); }
+  .page-intro .wrap{ padding-top:48px; padding-bottom:44px; }
+  .page-intro h1{
+    font-family:var(--font-display);
+    color:var(--color-orange-deep);
+    font-size:clamp(1.8rem, 4vw, 2.4rem);
+    line-height:1.5;
+    margin:0 0 14px;
+  }
+  .page-intro p{ max-width:46ch; font-weight:500; margin:0; }
+
+  /* ---------- sections ---------- */
+  .section{ padding-top:56px; padding-bottom:56px; }
+  .section--peach{ background:var(--color-bg-orange); }
+  .section h2{
+    font-family:var(--font-display);
+    font-size:1.4rem;
+    margin:0 0 24px;
+  }
+  .about-text{ max-width:56ch; margin:0 0 14px; font-weight:500; }
+
+  .group-label{
+    display:inline-block;
+    font-size:0.82rem;
+    font-weight:700;
+    background:var(--color-green-light);
+    padding:4px 16px;
+    border-radius:999px;
+    margin:0 0 16px;
+  }
+
+  /* ---------- link cards ---------- */
+  .link-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:18px;
+    margin-bottom:36px;
+  }
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#fff;
+    border:3px solid var(--color-ink);
+    border-radius:18px;
+    box-shadow:4px 4px 0 var(--color-ink);
+    padding:14px 16px;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .link-card:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--color-ink); }
+  .link-icon{
+    flex:0 0 auto;
+    width:46px;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    border:2px solid var(--color-ink);
+    border-radius:50%;
+    background:var(--color-bg-orange);
+  }
+  .link-card:nth-child(3n+2) .link-icon{ background:var(--color-green-light); }
+  .link-card:nth-child(3n) .link-icon{ background:var(--color-bg-green); }
+  .link-text{ flex:1; min-width:0; }
+  .link-name{ display:block; font-weight:700; font-size:0.95rem; }
+  .link-desc{ display:block; font-size:0.78rem; line-height:1.5; }
+  .link-arrow{ flex:0 0 auto; font-weight:700; font-size:1.2rem; color:var(--color-orange-deep); }
+
+  /* ---------- form ---------- */
+  .form-card{
+    background:#fff;
+    border:3px solid var(--color-ink);
+    border-radius:22px;
+    box-shadow:4px 4px 0 var(--color-ink);
+    padding:28px 28px 32px;
+    max-width:620px;
+  }
+  .form-intro{ margin:0 0 22px; font-size:0.92rem; }
+  .form-group{ margin-bottom:16px; }
+  .form-label{ display:block; font-weight:700; font-size:0.85rem; margin-bottom:6px; }
+  .required{ color:var(--color-red); }
+  .form-input,
+  .form-textarea{
+    width:100%;
+    background:var(--color-bg);
+    border:2px solid var(--color-ink);
+    border-radius:12px;
+    padding:10px 14px;
+    color:var(--color-ink);
+    font-family:var(--font-body);
+    font-size:0.95rem;
+  }
+  .form-textarea{ resize:vertical; min-height:140px; }
+  .form-input:focus,
+  .form-textarea:focus{ outline:none; border-color:var(--color-orange); box-shadow:0 0 0 3px rgba(255,122,41,0.25); }
+  .field-error{ display:block; font-size:0.78rem; color:var(--color-red); margin-top:4px; }
+  .form-submit{
+    margin-top:8px;
+    background:var(--color-orange);
+    color:var(--color-ink);
+    border:3px solid var(--color-ink);
+    border-radius:999px;
+    box-shadow:4px 4px 0 var(--color-ink);
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:0.95rem;
+    padding:12px 30px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .form-submit:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--color-ink); }
+  .form-submit:disabled{ opacity:0.5; cursor:not-allowed; }
+  .form-success{
+    background:var(--color-bg-green);
+    border:2px solid var(--color-green-deep);
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:18px;
+    font-weight:700;
+    text-align:center;
+  }
+  .form-error-global{
+    background:#FFE3E0;
+    border:2px solid var(--color-red);
+    border-radius:14px;
+    padding:12px 16px;
+    margin-bottom:16px;
+    font-size:0.88rem;
+  }
+
+  .back-link{
+    display:inline-block;
+    margin-top:36px;
+    font-weight:700;
+    font-size:0.88rem;
+    background:var(--color-green-light);
+    padding:8px 20px;
+    border-radius:999px;
+    border:2px solid var(--color-ink);
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer{ background:var(--color-ink); color:var(--color-bg); }
+  .site-footer .wrap{ padding-top:36px; padding-bottom:30px; }
+  .footer__notice p{
+    font-size:0.76rem;
+    line-height:1.9;
+    color:rgba(255,248,234,0.7);
+    max-width:760px;
+    margin:0 0 8px;
+  }
+  .footer__copy{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:2px solid rgba(255,248,234,0.18);
+    font-size:0.75rem;
+    color:rgba(255,248,234,0.55);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:520px){
+    .wrap{ padding:0 20px; }
+    .link-grid{ grid-template-columns:1fr; }
+    .form-card{ padding:22px 18px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .link-card, .form-submit, .site-nav a{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="palm" viewBox="0 0 76 92">
+      <path class="palm-trunk" d="M34 90 Q28 50 39 10 L45 10 Q37 50 40 90 Z"/>
+      <g transform="translate(42 10)">
+        <path class="frond-a" d="M0 0 C-20 -10 -38 -8 -48 2 C-30 0 -14 2 0 0 Z" transform="rotate(-100)"/>
+        <path class="frond-b" d="M0 0 C-20 -10 -38 -8 -48 2 C-30 0 -14 2 0 0 Z" transform="rotate(-55)"/>
+        <path class="frond-a" d="M0 0 C-20 -10 -38 -8 -48 2 C-30 0 -14 2 0 0 Z" transform="rotate(-15)"/>
+        <path class="frond-b" d="M0 0 C-20 -10 -38 -8 -48 2 C-30 0 -14 2 0 0 Z" transform="rotate(20)"/>
+        <path class="frond-a" d="M0 0 C-20 -10 -38 -8 -48 2 C-30 0 -14 2 0 0 Z" transform="rotate(55)"/>
+        <path class="frond-b" d="M0 0 C-20 -10 -38 -8 -48 2 C-30 0 -14 2 0 0 Z" transform="rotate(95)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="site-title">うちなー手帖</div>
+    <nav class="site-nav" aria-label="サイト内ナビゲーション">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">日記</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="about.html" aria-current="page">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<svg class="palm-strip" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="1200" height="70" fill="var(--color-bg-green)"/>
+  <use href="#palm" x="-10" y="-10" width="60" height="72"/>
+  <use href="#palm" x="130" y="-6" width="46" height="56"/>
+  <use href="#palm" x="260" y="-12" width="60" height="72"/>
+  <use href="#palm" x="410" y="-6" width="46" height="56"/>
+  <use href="#palm" x="540" y="-10" width="60" height="72"/>
+  <use href="#palm" x="690" y="-6" width="46" height="56"/>
+  <use href="#palm" x="820" y="-12" width="60" height="72"/>
+  <use href="#palm" x="970" y="-6" width="46" height="56"/>
+  <use href="#palm" x="1100" y="-10" width="60" height="72"/>
+</svg>
+
+<section class="page-intro">
+  <div class="wrap">
+    <h1>このサイトについて</h1>
+    <p>うちなー手帖の紹介と、関連リンク、お問い合わせフォームのページです。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>うちなー手帖とは</h2>
+    <p class="about-text">沖縄の食・音楽・工芸・海の暮らしを、見つけたそばから書き留めていく個人の記録帳です。日記では日々のできごとを、ギャラリーでは沖縄をモチーフにした絵を、ゆっくり更新していきます。</p>
+    <p class="about-text">観光ガイドではなく、暮らしのなかで出会った小さな文化のかけらを集める場所として、気軽にのぞいてもらえたらうれしいです。</p>
+  </div>
+</section>
+
+<section class="section section--peach">
+  <div class="wrap">
+    <h2>リンク</h2>
+
+    <p class="group-label">漫画・イラスト掲載サイト</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+        <div class="link-icon">📚</div>
+        <div class="link-text">
+          <span class="link-name">ジャンプルーキー</span>
+          <span class="link-desc">オリジナル漫画を掲載中</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+        <div class="link-icon">🎨</div>
+        <div class="link-text">
+          <span class="link-name">Pixiv</span>
+          <span class="link-desc">二次創作はこちらに掲載</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="group-label">SNS・その他</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+        <div class="link-icon">🦋</div>
+        <div class="link-text">
+          <span class="link-name">Bluesky</span>
+          <span class="link-desc">近況・作品のお知らせ</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+        <div class="link-icon">🎬</div>
+        <div class="link-text">
+          <span class="link-name">YouTube(リリポピ)</span>
+          <span class="link-desc">動画チャンネル</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+        <div class="link-icon">🌸</div>
+        <div class="link-text">
+          <span class="link-name">リリポピのホームページ</span>
+          <span class="link-desc">別サイト</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="group-label">Azalea72のホームページ</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+        <div class="link-icon">📖</div>
+        <div class="link-text">
+          <span class="link-name">書評サイト</span>
+          <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+        <div class="link-icon">🍔</div>
+        <div class="link-text">
+          <span class="link-name">英語サイト(English Site)</span>
+          <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+        <div class="link-icon">☁️</div>
+        <div class="link-text">
+          <span class="link-name">水彩画サイト</span>
+          <span class="link-desc">水彩画掲載</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>お問い合わせフォーム</h2>
+
+    <div class="form-card">
+      <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+      <div data-fs-success class="form-success" style="display:none;">
+        メッセージを送信しました。ありがとうございます!
+      </div>
+
+      <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+      <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+        <div class="form-group">
+          <label class="form-label" for="name">お名前</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="うちなー太郎" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+          <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+          <span data-fs-error="email" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+          <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+          <span data-fs-error="message" class="field-error"></span>
+        </div>
+
+        <button class="form-submit" type="submit" data-fs-submit-btn>📮 送信する</button>
+
+      </form>
+    </div>
+
+    <a class="back-link" href="index.html">← トップページに戻る</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__notice">
+      <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース(トレパク)、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+      <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+    </div>
+    <div class="footer__copy">© 2026 うちなー手帖 / Azalea Creative Room</div>
+  </div>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
