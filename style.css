@@ -457,3 +457,101 @@ svg{ display:block; max-width:100%; }
 @media (prefers-reduced-motion: reduce){
   .frame, .link-card, .site-nav a, .btn{ transition:none; }
 }
+
+/* ---------- report link box (gallery) ---------- */
+.dict-box{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  background:var(--orange);
+  border:3px solid var(--ink);
+  border-radius:18px;
+  padding:22px 26px;
+  margin-bottom:44px;
+  position:relative;
+  transition:transform .15s ease;
+}
+.dict-box::before{
+  content:'';
+  position:absolute;
+  inset:7px;
+  border:2px dashed rgba(45,32,23,0.45);
+  border-radius:12px;
+  pointer-events:none;
+}
+.dict-box:hover{ transform:translateY(-3px); }
+.dict-box__icon{
+  flex:0 0 auto;
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  background:var(--cream);
+  border:3px solid var(--ink);
+  border-radius:50%;
+}
+.dict-box__text{ flex:1; min-width:0; }
+.dict-box__tag{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--cream);
+  font-size:0.72rem;
+  font-weight:700;
+  padding:1px 12px;
+  border-radius:6px;
+  margin-bottom:4px;
+}
+.dict-box__title{
+  font-family:var(--font-display);
+  font-size:clamp(1.3rem, 3vw, 1.7rem);
+  line-height:1.4;
+  margin:0 0 2px;
+}
+.dict-box__desc{ margin:0; font-size:0.9rem; font-weight:500; }
+.dict-box__arrow{ flex:0 0 auto; font-family:var(--font-display); font-size:1.6rem; }
+@media (max-width:520px){
+  .dict-box{ padding:18px 16px; gap:14px; }
+  .dict-box__icon{ width:48px; height:48px; font-size:1.5rem; }
+  .dict-box__arrow{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){ .dict-box{ transition:none; } }
+
+/* ---------- dictionary (report1.html) ---------- */
+.dict{
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  overflow:hidden;
+  max-width:820px;
+}
+.dict__head,
+.dict__row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:12px;
+  padding-left:26px;
+  padding-right:26px;
+}
+.dict__head{
+  background:var(--orange);
+  border-bottom:3px dashed var(--ink);
+  padding-top:12px;
+  padding-bottom:12px;
+  font-family:var(--font-display);
+  font-size:1rem;
+}
+.dict__row{
+  padding-top:14px;
+  padding-bottom:14px;
+  border-bottom:2px dashed rgba(45,32,23,0.25);
+}
+.dict__row:last-child{ border-bottom:0; }
+.dict__row:hover{ background:rgba(255,122,41,0.08); }
+.dict__word{ margin:0; font-weight:700; font-size:1.05rem; color:var(--orange-deep); }
+.dict__meaning{ margin:0; }
+@media (max-width:520px){
+  .dict__head{ display:none; }
+  .dict__row{ grid-template-columns:1fr; gap:2px; padding-left:18px; padding-right:18px; }
+}
